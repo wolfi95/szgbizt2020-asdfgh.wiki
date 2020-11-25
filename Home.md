@@ -17,5 +17,5 @@ A parser két paramétert vár:
 1. A forrás CAFF fájl neve
 2. A kimeneti BMP fájl neve
 
-Példa: caff_parser.exe ../../caff_files/1.caff preview.bmp
+Példa: `caff_parser.exe ../../caff_files/1.caff preview.bmp`
  
