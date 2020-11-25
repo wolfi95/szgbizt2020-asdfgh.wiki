@@ -7,3 +7,15 @@ Az elkészült dokumentum az alábbi linken található meg:
 
 Továbbá létrehoztunk egy tesztelési tervet is: 
  * [tesztelési terv](https://docs.google.com/document/d/1la3EGyWoO0otQZ12JRpEXrqMHO2U2UteMzB35X6XvHo/edit?usp=sharing)
+
+## 2) Natív komponens
+Ebben a fázisban kerül megvalósításra a natív CAFF parser.
+
+Az elkészült parser a [caffparser](https://github.com/wolfi95/szgbizt2020-asdfgh/tree/caffparser) branchen található. Jelenleg buildelés után exe-ként futattható.
+
+A parser két paramétert vár:
+1. A forrás CAFF fájl neve
+2. A kimeneti BMP fájl neve
+
+Példa: caff_parser.exe ../../caff_files/1.caff preview.bmp
+ 
