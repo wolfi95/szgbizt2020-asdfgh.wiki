@@ -11,4 +11,10 @@ A szerver .NET Core nyelven íródott, mely egy REST APIt ajánl ki és SQL adat
 * Cross Site Scripting: A .NEt core keretrendszer beépített megoldást nyújt erre a problémára, konfigurálható azoknak a weboldalaknak a listája, melyektől a szerver fogad kéréseket.
 * SQL Injection: A Linq keretrendszer automatikus védelmet ad a parancsbeszúrásos támadások ellen.
 * Path traversal: A biztonsági tesztelés során ez volt az egyetlen támadási mód melyre nem gondoltunk a fejlesztés előtt és az SCS tool híta fel rá a figyelmünket. A fájl elérés esetén a fájlműveleteket csak úgy szabad végezni, ha a felhasználó által szolgáltatott (pl.) fájlnév validálva lett. Szerencsére erre a problémára is létezik beépített validáló függvény.
-* Hamisítás: Bejelentkezés során JWT tokent használunk, melybe bele vannak téve a felhasználó adatai.
+* Hamisítás/Megszemélyesítés: Bejelentkezés során JWT tokent használunk, melybe bele vannak téve a felhasználó adatai.
+Mivel a CPP modult DLL-ként használja a program, a memóriaterület egyezik a két program futásánál, így nem kell tartani hibás memória terület eléréstől.
+
+## CPP komponens
+A külső komponens leírása [itt](https://github.com/wolfi95/szgbizt2020-asdfgh/wiki/Nat%C3%ADv-komponens) található
+
+## Frontend
