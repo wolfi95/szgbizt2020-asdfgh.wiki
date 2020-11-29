@@ -18,3 +18,69 @@ Mivel a CPP modult DLL-ként használja a program, a memóriaterület egyezik a 
 A külső komponens leírása [itt](https://github.com/wolfi95/szgbizt2020-asdfgh/wiki/Nat%C3%ADv-komponens) található
 
 ## Frontend
+
+### Tesztelés
+A alkalmazás frontend részének unit teszteléséhez Jasmin test keretrendszert, a tesztek futtatásához pedig a Karma tesztfuttató került felhasználásra. Ezekkel dolgozni kifejezetten egyszerű, mivel a legenerált applikáció ezeket a függőségeket már alapból tartalmazta.
+* [Jasmine](https://jasmine.github.io/)  
+A Jasmine egy viselkedés-vezérelt (BDD) keretrendszer JavaScript kód teszteléséhez. A tesztek előnye, hogy kifejezetten olvashatóak és értelmezhetőek is a fejlesztők és laikusok számára egyaránt.
+
+* [Karma](https://karma-runner.github.io/latest/index.html)
+A Karma egy automatizált tesztfuttató , mely nagyban megkönnyiti a fejlesztők számára a tesztfuttatást azáltal, hogy nem szükséges segitségével a tesztek manuális egyenkénti elinditása. Egy böngészőablak megnyitása segitségével abban hajtja végre az egyes tesztekben leirtakat.
+
+### Példa teszt
+
+```
+describe('CafffileCreateComponent', () => {
+  let component: CafffileCreateComponent;
+  let fixture: ComponentFixture<CafffileCreateComponent>;
+
+  const caffFileServiceMock = {
+    uploadCaffFile: () => of,
+  };
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      declarations: [CafffileCreateComponent],
+      imports: [ReactiveFormsModule],
+      providers: [
+        {
+          provide: CafffileService,
+          useValue: caffFileServiceMock,
+        },
+      ],
+    }).compileComponents();
+  });
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(CafffileCreateComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should call upload function with valid form', () => {
+    spyOn(caffFileServiceMock, 'uploadCaffFile').and.callThrough();
+    component.uploadForm.setValue({
+      name: 'caff image name',
+      file: '',
+    });
+    let input = fixture.nativeElement.querySelector('input[type=file]');
+    const dataTransfer = new DataTransfer();
+    dataTransfer.items.add(new File(['content'], 'caffFile'));
+    input.files = dataTransfer.files;
+    input.dispatchEvent(new Event('change'));
+    input.dispatchEvent(new Event('input'));
+    fixture.nativeElement.querySelector('button').click();
+    expect(caffFileServiceMock.uploadCaffFile).toHaveBeenCalled();
+  });
+```
+
+Egy teszt felépitesét a fenti kódrészlet szemlélteti. 
+* a `describe`-bal irjuk le az egyes Test Suite-okoat, ebben az esetben a CAFF file feltöltéséhez tartozó test suite látható
+* `beforeEach` ezek a függvények minden test case előtt lefutnak, hogy a tesztesetek ne befolyásolhassák egymást, a függvényben létrehozott objektumok módositása által
+* ay `it` az egyes Test Spec-eket irja le ezek a tesztesetek, test case-k, ezek tartalmaznak egy vagy több elvárást a teszt kimenetelével szemben
+* `expect(something)` részben az előbb emlitett elvárás látható. Ebben a példában az, hogy ay adott függvény, mely a CAFF file-ok feltöltéséért fellelős meghivódjon, hisz minden adott hozzá.
+* `caffFileServiceMock`, a tesztelt komponens mint általában minden komponens függőségben áll más komponensekkel, de hogy ezeket elszigeteljük egzmástól, és egyszerre csak egynek a tesztelésével tudjunk foglalkozni egy mock-t készitünk a szükséges egyéb komponensekből, és a megvalóstjuk azok azon metódusait melyre a tesztjeinkhez szükség van, jelen esetben ez a `CaffFileService`, mely `uplodaCaffFile` függvénye a lehető legegyszerűbb módon megvalósitásra is került.
+
+A fenti teszt suite tehát egyetlen test case-e a file-k feltöltésének működését teszteli, ad neki egy nevet illetve feltölt egy itt létrehozott file-e, ezzel jelképezve a feltölthető CAFF filet-t, majd rákattint a from egyetlen, feltöltés gombjára és ellenőrzi, hogy az elvártnak megfelelő esemény történt-e, meghivásra került-e az upload függvény. Ha minden rendben volt a teszt lefutása sikeres.
+
+Az alkalmazás további tesztjei is ezem a sémán alapulnak.
