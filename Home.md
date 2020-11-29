@@ -20,4 +20,4 @@ A parser két paramétert vár:
 Példa: `caff_parser.exe ../../caff_files/1.caff preview.bmp`
  
 ## 3) Dokumentáció
-Az elészült rendszer dokumentációja itt érhető el.
+Az elészült rendszer dokumentációja [itt](https://github.com/wolfi95/szgbizt2020-asdfgh/wiki/Dokument%C3%A1ci%C3%B3) érhető el.
