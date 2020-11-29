@@ -19,3 +19,5 @@ A parser két paramétert vár:
 
 Példa: `caff_parser.exe ../../caff_files/1.caff preview.bmp`
  
+## 3) Dokumentáció
+Az elészült rendszer dokumentációja itt érhető el.
