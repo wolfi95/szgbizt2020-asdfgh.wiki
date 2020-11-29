@@ -10,6 +10,15 @@ Az webes környezetben is megjeleníthető előkép generáláshoz egy CIFF blok
 
 A parser paraméterként megkapja a feldolgozandó CAFF fájl nevét, ellenőrzi a nevet, majd elkezdi a parsolást. A parsolás a CAFF fájl blokkjainak olvasását jelenti mindaddig, amíg el nem érjük az első CIFF blokkot. A CIFF headerből kinyerjük a CIFF fájl méretét és dimenzióját. Ezek alapján a parser létrehoz egy BMP fájlt és inicializálja annak File és Info header-jeit a CIFF fájl adatai alapján. Ezután a CIFF fájl adat részét pixelről pixelre átkonvertálja a BMP formátumnak megfelelő formába, végül lezárja a fájlokat. Minden feldolgozás megjelenik a logban, valamint az esetleges hibák is rögzítésre kerülnek. Az eredeti elképzelés a BMP fájl visszatérési értékként való visszaadása volt, amely esetben a kész előképet nem kell fájlba írni majd beolvasni, ám a c# és c++ közötti char* -> byte[] transzformáció során olyan problémába ütköztünk, amelyet egyelőre nem sikerült megoldanunk.
 
+## A parser futtatása
+A parser jelenleg buildelés után exe-ként futattható vagy dll-ként hívható.
+
+A parser két paramétert vár:
+1. A forrás CAFF fájl neve
+2. A kimeneti BMP fájl neve
+
+Példa: `caff_parser.exe ../../caff_files/1.caff preview.bmp`
+
 ## A parser tesztelése
 
 ### Statikus analízis
