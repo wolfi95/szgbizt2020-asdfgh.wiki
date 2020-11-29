@@ -16,4 +16,14 @@ A parser paraméterként megkapja a feldolgozandó CAFF fájl nevét, ellenőrzi
 Az általános hibák, biztonsági hiányosságok és gyengeségek tesztelésére a CppCheck statikus analízis ezközt használtuk. A parser tesztelése során az ezköz nem talált ilyen hibát.
 
 ### Fuzzing
-A natív komponens fuzzolásához AFL-t használtunk. 
+A natív komponens fuzzolásához AFL-t használtunk. A fuzzolás hatékonyságát nagy mértékben rontotta a példa bemenet (1.caff) mérete és az I/O műveletek lassúsága. Alapértelmezett módban az AFL rendkívül lassú volt, így a használhatóbb működés érdekéban a -d flaggal is futtattuk, ami már hasznosnak bizonyult. 
+
+Az alapértelmezett mód futtatása nem talált crash-t vagy hang-et.
+![afl-alap](https://github.com/wolfi95/szgbizt2020-asdfgh/blob/backend/caff_parser/test_results/afl_alap.png)
+
+![afl-alap-plot](https://github.com/wolfi95/szgbizt2020-asdfgh/blob/backend/caff_parser/test_results/afl_alap_plot.png)
+
+A piszkos mód sem talált crash-t, azonban azonosított 2 hang-et, melyek 'true posotive'-nak bizonyultak. Az egyik hibát a CAFF alapblokkok 'length' header értékének ellenőrzésének elmulasztása okozta, így specifikus, invalid esetekben végtelen ciklusba került a parser. A másik hang oka pedig a kiolvasott CIFF blokk dimenzióinak ellenőrzésének hiánya volt. A hibákat a megfelelő generált inputok futtatásával azonosítottuk. A forráskódot javításra került.
+![afl-dirty](https://github.com/wolfi95/szgbizt2020-asdfgh/blob/backend/caff_parser/test_results/afl_dirty.png)
+
+![afl-dirty-plot](https://github.com/wolfi95/szgbizt2020-asdfgh/blob/backend/caff_parser/test_results/afl_dirty_plot.png)
