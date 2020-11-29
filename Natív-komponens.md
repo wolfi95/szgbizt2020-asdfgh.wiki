@@ -27,3 +27,6 @@ A piszkos mód sem talált crash-t, azonban azonosított 2 hang-et, melyek 'true
 ![afl-dirty](https://github.com/wolfi95/szgbizt2020-asdfgh/blob/backend/caff_parser/test_results/afl_dirty.png)
 
 ![afl-dirty-plot](https://github.com/wolfi95/szgbizt2020-asdfgh/blob/backend/caff_parser/test_results/afl_dirty_plot.png)
+
+### Memóriakezelés tesztelése
+A parser működéséből kifolyólag az implementáció során végül nem volt szükségünk memóriakezelésre, hiszen a bementi CIFF fájlt pixelről pixelre fájlba írtuk. Ennek megfelelően a memóriakezeléssel kapcsolatos hibák ellenőrzésére nem volt szükség. Amennyiben a jövőben implemenjuk a BMP fájl byte[]-ként való visszadását, úgy szükségünk lesz ilyen jellegű dinamikus tesztek futtatására is.
