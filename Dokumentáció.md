@@ -19,7 +19,7 @@ A külső komponens leírása [itt](https://github.com/wolfi95/szgbizt2020-asdfg
 
 ## Frontend
 A kliens oldal Angular keretrendszerben lett megvalósítva, mely egy TypeScript alapú nyílt forráskódú keretrendszer, melyet a Google fejlesztett ki, illetve hosszútávú támogatottságát élvezi a cégnek.
-Egy Angular projekt komponensekből épül fel, a komponens logikája a TypeScript fájlban kerül megírásra, melyhez tartozik egy HTML template, illetve CSS stílusleíró fájl.
+Egy Angular projekt komponensekből épül fel, a komponens logikája a TypeScript fájlban kerül megírásra, melyhez tartozik egy HTML template, illetve CSS stílusleíró fájl. A projektbe npm segítségével lehet behúzni a külső függőségeket.
 Az Angular keretrendszer beépített funkciókat kínál a biztonságos fejlesztéshez. Ezenfelül a következő lépéseket tettük meg a támadások elkerülése érdekében:
 * XSS elkerülése: Az Angular keretrendszer beépített támogatást nyújt ennek elkerülése érdekében: {{}} string interpolációt használunk a sablonokban, mely segít a potenciálisan veszélyes karakterek biztonságos kódolásában és a megbízhatatlan HTML, CSS kifejezéseket megakadályozza. A keretrendszer alapértelmezetten az összes adatot megbízhatatlannak tekinti, így az összes könyvtár úgy van megírva, hogy ezt a bevált gyakorlatot követi.
 * [innerHTML] tag használata: Amikor dinamikusan adunk hozzá HTML tartalmat egy komponenshez, akkor annak generálásánál az [innerHTML] jelzőt használjuk. Ez biztosítja, hogy a rendszer az adatokat HTML-ként értelmezi, és megtisztítja, eltávolítja a nem biztonságos tageket, így megakadályozva, hogy bármilyen rosszindulatú script beleavatkozzon a helyes működésbe. 
@@ -29,8 +29,8 @@ Ehelyett van az Angular template mechanizmusa, illetve az Angular nyújt ehhez s
 * Mivel az Angular projektekbe egyszerűen beimportálhatunk open-source komponenseket, így ezek használatára különösen kell figyelni, hogy megbízható forrásból származzanak. Ilyen a projektben a file-saver.js külső könyvtár. 
 * A frontend projektre npm audit fix lett futtatva, mely megvizsgálja az alkalmazás függőségei okozta biztonsági réseket, illetve automatikusan telepíti a kompatibilis frissítéseket a sérülékeny függőségekre.
 * Hamisítás/Megszemélyesítés elkerülése: A bejelentkezéshez JWT tokent használunk. Mivel ebben felhasználói adatok vannak, így nagyon meg kell gondolni, hogy hol tároljuk el a tokeneket, hiszen kiemelt fontosságú védni őket a CSRF és XSRF támadások ellen. Olyan helyen kell tárolni a tokeneket, ahol a támadók nem tudják elérni. Két lehetséges megoldás van ezek biztonságos tárolására: 
-* Local storage: Nem sebezhető CSRF támadásokkal. Esetünkben local storageban van tárolva a token. 
-* HTTPOnlyCookie: Ezek nem elérhetők a kliens oldalról, a kliens nem tudja elolvasni tartalmát
+1. Local storage: Nem sebezhető CSRF támadásokkal. Esetünkben local storageban van tárolva a token. 
+2. HTTPOnlyCookie: Ezek nem elérhetők a kliens oldalról, a kliens nem tudja elolvasni tartalmát
 
 ### Tesztelés
 A alkalmazás frontend részének unit teszteléséhez Jasmin test keretrendszert, a tesztek futtatásához pedig a Karma tesztfuttató került felhasználásra. Ezekkel dolgozni kifejezetten egyszerű, mivel a legenerált applikáció ezeket a függőségeket már alapból tartalmazta.
